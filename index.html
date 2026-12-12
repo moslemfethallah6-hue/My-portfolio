@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moslem Fethallah | استوديو تصميم إبداعي — هويات بصرية وشعارات</title>
+<meta name="description" content="مسلم فتح الله — مصمم جرافيك محترف. تصميم شعارات، هويات بصرية متكاملة، تصاميم سوشيال ميديا ومطبوعات بجودة عالمية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='bold' fill='%23D4AF37' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
+
+<!-- الخطوط -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+/* ═══════════════ المتغيرات والأساسيات ═══════════════ */
+:root{
+  --black-0:#040404;
+  --black-1:#0a0a09;
+  --black-2:#101010;
+  --black-3:#161513;
+  --gold:#d4af37;
+  --gold-light:#f0d679;
+  --gold-deep:#9a7b2d;
+  --ink:#efe8d8;
+  --muted:#8f887a;
+  --line:rgba(212,175,55,.16);
+}
+*{ -webkit-tap-highlight-color:transparent; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--black-0);
+  color:var(--ink);
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 600px at 85% -5%, rgba(212,175,55,.07), transparent 60%),
+    radial-gradient(900px 700px at 8% 110%, rgba(212,175,55,.05), transparent 60%),
+    linear-gradient(180deg, #060605 0%, #040404 100%);
+}
+::selection{ background:var(--gold); color:#0a0a09; }
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:#070706; }
+::-webkit-scrollbar-thumb{ background:linear-gradient(180deg,var(--gold-deep),#3a2f14); border-radius:8px; }
+
+.font-display{ font-family:'Aref Ruqaa',serif; }
+.font-latin{ font-family:'Cinzel',serif; }
+
+/* ═══════════════ حبيبات ذهبية + طبقات الخلفية ═══════════════ */
+#dust{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.noise{
+  position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+.cursor-glow{
+  position:fixed; top:0; left:0; width:520px; height:520px; z-index:1; pointer-events:none;
+  background:radial-gradient(circle, rgba(212,175,55,.09) 0%, transparent 62%);
+  transform:translate(-50%,-50%); mix-blend-mode:screen; display:none;
+}
+@media (hover:hover) and (pointer:fine){ .cursor-glow{ display:block; } }
+
+/* شريط تقدم التمرير */
+#progress{ position:fixed; top:0; right:0; height:3px; width:0; z-index:90;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-light));
+  box-shadow:0 0 12px rgba(212,175,55,.6); }
+
+/* ═══════════════ شاشة التحميل ═══════════════ */
+#preloader{
+  position:fixed; inset:0; z-index:100; background:#050504;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  transition:opacity .7s ease, visibility .7s;
+}
+#preloader.done{ opacity:0; visibility:hidden; }
+.pre-mono{
+  width:110px; height:110px; position:relative; display:grid; place-items:center;
+}
+.pre-mono svg{ position:absolute; inset:0; }
+.pre-ring{ animation:spin 5s linear infinite; transform-origin:center; }
+.pre-txt{
+  font-family:'Cinzel',serif; font-size:30px; letter-spacing:2px; color:var(--gold);
+  animation:prePulse 1.6s ease-in-out infinite;
+}
+.pre-name{ color:var(--muted); letter-spacing:6px; font-size:11px; }
+@keyframes prePulse{ 0%,100%{opacity:.35} 50%{opacity:1; text-shadow:0 0 22px rgba(212,175,55,.55)} }
+.pre-bar{ width:150px; height:1px; background:rgba(212,175,55,.15); overflow:hidden; }
+.pre-bar i{ display:block; height:100%; width:40%; background:var(--gold); animation:load 1.2s ease-in-out infinite; }
+@keyframes load{ 0%{transform:translateX(-120%)} 100%{transform:translateX(400%)} }
+
+/* ═══════════════ التنقل ═══════════════ */
+#nav{ transition:background .4s, border-color .4s, padding .4s; border-bottom:1px solid transparent; }
+#nav.scrolled{ background:rgba(5,5,4,.88); backdrop-filter:blur(14px); border-bottom-color:var(--line); }
+.nav-link{ position:relative; color:var(--muted); transition:color .3s; font-weight:500; }
+.nav-link::after{
+  content:''; position:absolute; bottom:-6px; right:0; height:2px; width:0;
+  background:linear-gradient(90deg,var(--gold),transparent); transition:width .35s ease;
+}
+.nav-link:hover, .nav-link.active{ color:var(--gold-light); }
+.nav-link:hover::after, .nav-link.active::after{ width:100%; }
+
+/* قائمة الجوال */
+#mobileMenu{ transition:opacity .4s, visibility .4s; }
+#mobileMenu.open{ opacity:1; visibility:visible; }
+#mobileMenu .m-link{ opacity:0; transform:translateY(24px); transition:opacity .45s ease, transform .45s ease, color .3s; }
+#mobileMenu.open .m-link{ opacity:1; transform:none; }
+
+/* ═══════════════ الأزرار ═══════════════ */
+.btn-gold{
+  position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,#efd67e 0%, #d4af37 45%, #a8842b 100%);
+  color:#120e04; font-weight:800; padding:15px 34px; border-radius:4px;
+  box-shadow:0 8px 30px rgba(212,175,55,.28), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .3s, box-shadow .3s;
+}
+.btn-gold:hover{ transform:translateY(-3px); box-shadow:0 14px 40px rgba(212,175,55,.42), inset 0 1px 0 rgba(255,255,255,.4); }
+.btn-gold::after{
+  content:''; position:absolute; top:0; bottom:0; width:45%; right:-60%;
+  background:linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent);
+  transform:skewX(-20deg); transition:right .6s ease;
+}
+.btn-gold:hover::after{ right:130%; }
+.btn-line{
+  display:inline-flex; align-items:center; gap:10px; padding:14px 32px; border-radius:4px;
+  border:1px solid rgba(212,175,55,.45); color:var(--gold-light); font-weight:700;
+  transition:background .3s, border-color .3s, transform .3s;
+}
+.btn-line:hover{ background:rgba(212,175,55,.09); border-color:var(--gold); transform:translateY(-3px); }
+
+/* ═══════════════ عناصر مشتركة ═══════════════ */
+.eyebrow{ color:var(--gold); letter-spacing:3px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:12px; }
+.eyebrow::before{ content:''; width:38px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); }
+.sec-title{ font-size:clamp(30px, 4.6vw, 50px); line-height:1.5; color:var(--ink); }
+.sec-title em{ font-style:normal; color:var(--gold); text-shadow:0 0 30px rgba(212,175,55,.35); }
+.diamond{ color:var(--gold); font-size:10px; animation:twinkle 2.4s ease-in-out infinite; display:inline-block; }
+@keyframes twinkle{ 0%,100%{opacity:.3; transform:scale(.8) rotate(0)} 50%{opacity:1; transform:scale(1.2) rotate(45deg)} }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* الكشف عند التمرير */
+.reveal{ opacity:0; transform:translateY(38px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in{ opacity:1; transform:none; }
+.reveal-d1{ transition-delay:.12s } .reveal-d2{ transition-delay:.24s } .reveal-d3{ transition-delay:.36s }
+
+/* ═══════════════ البطل ═══════════════ */
+.watermark{
+  position:absolute; inset-inline-start:-4%; top:50%; transform:translateY(-50%);
+  font-family:'Cinzel',serif; font-weight:700; font-size:clamp(220px,38vw,560px); line-height:1;
+  color:transparent; -webkit-text-stroke:1px rgba(212,175,55,.07); user-select:none; pointer-events:none;
+}
+.glow-dot{ position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none; }
+.float-ico{ animation:floaty 6s ease-in-out infinite; }
+.float-ico.f2{ animation-duration:7.5s; animation-delay:-2s; }
+.float-ico.f3{ animation-duration:5.2s; animation-delay:-1s; }
+.float-ico.f4{ animation-duration:8s; animation-delay:-3.5s; }
+@keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(0) } 50%{ transform:translateY(-16px) rotate(4deg) } }
+
+.emblem-wrap{ animation:emblemIn 1.2s cubic-bezier(.2,.7,.2,1) .3s both; }
+@keyframes emblemIn{ from{ opacity:0; transform:scale(.86) } to{ opacity:1; transform:scale(1) } }
+.ring-slow{ animation:spin 34s linear infinite; transform-origin:center; }
+.ring-rev{ animation:spinRev 22s linear infinite; transform-origin:center; }
+@keyframes spinRev{ to{ transform:rotate(-360deg) } }
+.orbit-dot{ animation:spin 14s linear infinite; transform-origin:210px 210px; }
+
+.scroll-hint{ animation:hint 2.2s ease-in-out infinite; }
+@keyframes hint{ 0%,100%{ transform:translateY(0); opacity:.4 } 50%{ transform:translateY(9px); opacity:1 } }
+
+/* الشريط المتحرك */
+.marquee{ overflow:hidden; border-block:1px solid var(--line); background:linear-gradient(90deg, rgba(212,175,55,.06), rgba(212,175,55,.02), rgba(212,175,55,.06)); }
+.marquee-track{ display:flex; width:max-content; animation:marquee 26s linear infinite; }
+.marquee:hover .marquee-track{ animation-play-state:paused; }
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+
+/* ═══════════════ الخدمات ═══════════════ */
+.service-row{ border-bottom:1px solid var(--line); transition:background .4s; }
+.service-row:hover{ background:rgba(212,175,55,.035); }
+.service-head{ cursor:pointer; }
+.service-num{ font-family:'Cinzel',serif; color:rgba(212,175,55,.4); transition:color .4s, text-shadow .4s; }
+.service-row.open .service-num, .service-row:hover .service-num{ color:var(--gold); text-shadow:0 0 18px rgba(212,175,55,.5); }
+.service-panel{ max-height:0; overflow:hidden; transition:max-height .55s cubic-bezier(.2,.7,.2,1); }
+.service-row.open .service-panel{ max-height:300px; }
+.service-plus{ transition:transform .45s ease; }
+.service-row.open .service-plus{ transform:rotate(45deg); }
+.tag-chip{ border:1px solid var(--line); color:var(--muted); font-size:12px; padding:5px 14px; border-radius:99px; transition:all .3s; }
+.service-row.open .tag-chip:hover{ border-color:var(--gold); color:var(--gold-light); }
+
+/* ═══════════════ معرض الأعمال ═══════════════ */
+.filter-btn{ padding:9px 26px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-weight:600; transition:all .35s; }
+.filter-btn:hover{ color:var(--gold-light); border-color:rgba(212,175,55,.5); }
+.filter-btn.active{ background:linear-gradient(135deg,#efd67e,#c9a227); color:#140f03; border-color:transparent; box-shadow:0 6px 22px rgba(212,175,55,.3); font-weight:800; }
+.work-card{ position:relative; overflow:hidden; border-radius:6px; border:1px solid rgba(212,175,55,.12); background:#0c0b09; }
+.work-card img{ transition:transform .9s cubic-bezier(.2,.7,.2,1), filter .6s; filter:saturate(.85) brightness(.92); }
+.work-card:hover img{ transform:scale(1.07); filter:saturate(1.05) brightness(1); }
+.work-veil{
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:24px;
+  background:linear-gradient(180deg, transparent 30%, rgba(4,4,3,.55) 65%, rgba(4,4,3,.94) 100%);
+  opacity:0; transition:opacity .5s;
+}
+.work-card:hover .work-veil{ opacity:1; }
+.work-veil .w-in{ transform:translateY(18px); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.work-card:hover .w-in{ transform:none; }
+.work-card.hide{ display:none; }
+.work-card{ animation:cardIn .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes cardIn{ from{ opacity:0; transform:translateY(26px) scale(.97) } to{ opacity:1; transform:none } }
+.work-corner{ position:absolute; top:14px; inset-inline-start:14px; width:26px; height:26px; border-top:2px solid var(--gold); border-inline-start:2px solid var(--gold); opacity:0; transition:opacity .4s, transform .4s; transform:translate(8px,8px); }
+.work-card:hover .work-corner{ opacity:1; transform:none; }
+
+/* ═══════════════ الإحصائيات ═══════════════ */
+.stat-box{ position:relative; padding:34px 10px; text-align:center; }
+.stat-box::before{ content:'✦'; position:absolute; top:50%; inset-inline-start:-9px; transform:translateY(-50%); color:rgba(212,175,55,.35); font-size:12px; }
+.stat-box:first-child::before{ display:none; }
+.stat-num{ font-family:'Cinzel',serif; font-size:clamp(34px,4vw,52px); color:var(--gold); text-shadow:0 0 30px rgba(212,175,55,.3); line-height:1.1; }
+
+/* ═══════════════ خطوات العمل ═══════════════ */
+.step-card{ position:relative; }
+.step-num{
+  font-family:'Cinzel',serif; font-size:64px; font-weight:700; line-height:1;
+  color:transparent; -webkit-text-stroke:1px rgba(212,175,55,.4); transition:all .5s;
+}
+.step-card:hover .step-num{ color:var(--gold); -webkit-text-stroke:1px transparent; text-shadow:0 0 30px rgba(212,175,55,.45); }
+.step-line{ position:relative; }
+@media (min-width:1024px){
+  .step-line::before{ content:''; position:absolute; top:34px; right:0; left:0; height:1px; background:linear-gradient(90deg,transparent, rgba(212,175,55,.35), transparent); }
+}
+.step-card:hover{ transform:translateY(-6px); }
+.step-card{ transition:transform .4s ease; }
+
+/* ═══════════════ آراء العملاء ═══════════════ */
+.t-slide{ position:absolute; inset:0; opacity:0; transform:translateY(20px) scale(.98); transition:opacity .6s ease, transform .6s ease; pointer-events:none; }
+.t-slide.active{ opacity:1; transform:none; pointer-events:auto; position:relative; }
+.t-quote-mark{ font-family:'Aref Ruqaa',serif; font-size:110px; line-height:.6; color:rgba(212,175,55,.35); }
+.t-dot{ width:10px; height:10px; border-radius:50%; border:1px solid var(--gold); transition:all .35s; cursor:pointer; }
+.t-dot.active{ background:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.6); transform:scale(1.25); }
+
+/* ═══════════════ التواصل + التذييل ═══════════════ */
+.social-btn{
+  display:inline-flex; align-items:center; gap:12px; padding:14px 26px; border-radius:4px;
+  border:1px solid var(--line); color:var(--ink); font-weight:700; transition:all .35s; background:rgba(212,175,55,.03);
+}
+.social-btn:hover{ transform:translateY(-4px); border-color:var(--gold); box-shadow:0 12px 30px rgba(212,175,55,.2); background:rgba(212,175,55,.08); }
+.copy-btn{ transition:all .3s; }
+.copy-btn:hover{ border-color:var(--gold)!important; }
+
+/* زر واتساب عائم */
+#waFloat{ position:fixed; bottom:26px; left:26px; z-index:80; }
+#waFloat .wa-pulse{ position:absolute; inset:0; border-radius:50%; background:rgba(37,211,102,.4); animation:waPulse 2s ease-out infinite; }
+@keyframes waPulse{ 0%{ transform:scale(1); opacity:.7 } 100%{ transform:scale(1.9); opacity:0 } }
+#waFloat .wa-core{ position:relative; width:60px; height:60px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(135deg,#2fe07c,#16a34a); box-shadow:0 10px 30px rgba(30,200,100,.35); transition:transform .3s; }
+#waFloat:hover .wa-core{ transform:scale(1.1) rotate(8deg); }
+
+/* التوست */
+#toast{ position:fixed; bottom:34px; right:50%; transform:translate(50%,90px); z-index:95;
+  background:#12100a; border:1px solid var(--gold); color:var(--gold-light); padding:13px 30px; border-radius:4px;
+  box-shadow:0 12px 40px rgba(0,0,0,.6), 0 0 24px rgba(212,175,55,.2); transition:transform .45s cubic-bezier(.2,.7,.2,1); font-weight:700; }
+#toast.show{ transform:translate(50%,0); }
+
+/* قسم CTA */
+.cta-frame{ position:relative; border:1px solid var(--line); background:
+  radial-gradient(600px 300px at 50% 0%, rgba(212,175,55,.1), transparent 70%), #0a0908; }
+.cta-frame::before, .cta-frame::after{ content:''; position:absolute; width:22px; height:22px; border:2px solid var(--gold); }
+.cta-frame::before{ top:-2px; right:-2px; border-bottom:none; border-left:none; }
+.cta-frame::after{ bottom:-2px; left:-2px; border-top:none; border-right:none; }
+
+@media (max-width:1023px){
+  .stat-box::before{ display:none; }
+  .work-veil{ opacity:1; }
+  .work-veil .w-in{ transform:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.001s!important; transition-duration:.15s!important; }
+}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ═══════════ شاشة التحميل ═══════════ -->
+<div id="preloader">
+  <div class="pre-mono">
+    <svg viewBox="0 0 110 110" fill="none">
+      <circle class="pre-ring" cx="55" cy="55" r="52" stroke="rgba(212,175,55,.35)" stroke-width="1" stroke-dasharray="6 10"/>
+      <circle cx="55" cy="55" r="44" stroke="rgba(212,175,55,.18)" stroke-width="1"/>
+    </svg>
+    <span class="pre-txt">MF</span>
+  </div>
+  <div class="pre-name font-latin">MOSLEM FETHALLAH</div>
+  <div class="pre-bar"><i></i></div>
+</div>
+
+<!-- طبقات الخلفية -->
+<canvas id="dust"></canvas>
+<div class="noise"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div id="progress"></div>
+
+<!-- ═══════════ شريط التنقل ═══════════ -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-[74px]">
+    <!-- الشعار -->
+    <a href="#home" class="flex items-center gap-3 group">
+      <span class="relative w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.4)] rotate-45 transition-all duration-500 group-hover:rotate-[135deg] group-hover:border-[#d4af37]" style="background:linear-gradient(135deg,rgba(212,175,55,.12),transparent)">
+        <span class="font-latin text-[#d4af37] font-bold text-sm -rotate-45 transition-transform duration-500 group-hover:-rotate-[135deg]">MF</span>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-display text-lg text-[#efe8d8]">مسلم فتح الله</span>
+        <span class="block font-latin text-[9px] tracking-[4px] text-[#9a7b2d]">DESIGN STUDIO</span>
+      </span>
+    </a>
+
+    <!-- روابط سطح المكتب -->
+    <nav class="hidden lg:flex items-center gap-8 text-[15px]">
+      <a href="#home" class="nav-link active">الرئيسية</a>
+      <a href="#about" class="nav-link">من أنا</a>
+      <a href="#services" class="nav-link">الخدمات</a>
+      <a href="#works" class="nav-link">أعمالي</a>
+      <a href="#process" class="nav-link">طريقة العمل</a>
+      <a href="#testimonials" class="nav-link">آراء العملاء</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="https://wa.me/213655858390" target="_blank" rel="noopener" class="wa-link hidden sm:inline-flex btn-gold !py-2.5 !px-6 text-sm">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg>
+        تواصل واتساب
+      </a>
+      <!-- زر القائمة -->
+      <button id="menuBtn" class="lg:hidden w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-sm" aria-label="القائمة">
+        <svg id="icoOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M7 12h14M3 17h18"/></svg>
+        <svg id="icoClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- قائمة الجوال -->
+<div id="mobileMenu" class="fixed inset-0 z-40 opacity-0 invisible lg:hidden" style="background:rgba(4,4,3,.97)">
+  <div class="h-full flex flex-col items-center justify-center gap-7 text-2xl font-display">
+    <a href="#home" class="m-link" style="transition-delay:.08s">الرئيسية</a>
+    <a href="#about" class="m-link" style="transition-delay:.16s">من أنا</a>
+    <a href="#services" class="m-link" style="transition-delay:.24s">الخدمات</a>
+    <a href="#works" class="m-link" style="transition-delay:.32s">أعمالي</a>
+    <a href="#process" class="m-link" style="transition-delay:.40s">طريقة العمل</a>
+    <a href="#testimonials" class="m-link" style="transition-delay:.48s">آراء العملاء</a>
+    <a href="#contact" class="m-link" style="transition-delay:.56s">تواصل معي</a>
+    <div class="m-link flex gap-5 mt-4" style="transition-delay:.64s">
+      <a href="https://www.instagram.com/moslemfethallah8?cnvx=NXVhenhuaGNlc3Ns" target="_blank" rel="noopener" class="w-12 h-12 grid place-items-center border border-[rgba(212,175,55,.4)] rounded-full text-[#d4af37]" aria-label="انستغرام"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/share/1CjcrcYDWW/" target="_blank" rel="noopener" class="w-12 h-12 grid place-items-center border border-[rgba(212,175,55,.4)] rounded-full text-[#d4af37]" aria-label="فيسبوك"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5h2.5V5.4H14a4.3 4.3 0 0 0-4.3 4.3v1.8H7.3v3.1h2.4v6h3.2v-6h2.4l.5-3.1h-2.9V9.7c0-.7.5-1.2 1.1-1.2Z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<main class="relative z-10">
+
+<!-- ═══════════ القسم الترحيبي ═══════════ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16">
+  <div class="watermark font-latin select-none">MF</div>
+  <div class="glow-dot w-[420px] h-[420px] left-[8%] top-[12%]" style="background:rgba(212,175,55,.09)"></div>
+  <div class="glow-dot w-[300px] h-[300px] right-[15%] bottom-[8%]" style="background:rgba(212,175,55,.06)"></div>
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 w-full grid lg:grid-cols-12 gap-14 items-center">
+    <!-- النص -->
+    <div class="lg:col-span-7 relative">
+      <p class="eyebrow mb-6 reveal">استوديو تصميم إبداعي <span class="diamond">✦</span></p>
+
+      <h1 class="font-display font-bold text-[#efe8d8] leading-[1.25] reveal reveal-d1" style="font-size:clamp(46px,8.5vw,96px)">
+        مسلم <span class="text-[#d4af37]" style="text-shadow:0 0 44px rgba(212,175,55,.4)">فتح الله</span>
+      </h1>
+      <div class="font-latin tracking-[.45em] text-[#9a7b2d] text-sm sm:text-base mt-2 mb-7 reveal reveal-d1">MOSLEM FETHALLAH</div>
+
+      <p class="text-lg sm:text-xl text-[#b5ad9c] leading-relaxed max-w-xl mb-9 reveal reveal-d2">
+        أصنع لعلامتك <span class="text-[#e9cf7a] font-bold">حضوراً بصرياً يليق بها</span> — شعارات مدروسة، هويات متكاملة،
+        ومحتوى تصميمي يحوّل المتابع إلى عميل، والعميل إلى سفير لعلامتك.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 reveal reveal-d3">
+        <a href="https://wa.me/213655858390" target="_blank" rel="noopener" class="wa-link btn-gold">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg>
+          اطلب تصميمك الآن
+        </a>
+        <a href="#works" class="btn-line">
+          استعرض أعمالي
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 mt-10 reveal reveal-d3">
+        <span class="relative flex w-3 h-3">
+          <span class="absolute inline-flex w-full h-full rounded-full bg-[#d4af37] opacity-70 animate-ping"></span>
+          <span class="relative inline-flex w-3 h-3 rounded-full bg-[#d4af37]"></span>
+        </span>
+        <span class="text-sm text-[#8f887a]">متاح حالياً لاستقبال مشاريع جديدة — الرد خلال ساعات</span>
+      </div>
+    </div>
+
+    <!-- الشعار الدوّار -->
+    <div class="lg:col-span-5 flex justify-center emblem-wrap">
+      <div class="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px]">
+        <svg viewBox="0 0 420 420" class="w-full h-full" fill="none">
+          <defs>
+            <path id="circPath" d="M210,210 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/>
+          </defs>
+          <circle cx="210" cy="210" r="205" stroke="rgba(212,175,55,.14)" stroke-width="1"/>
+          <circle class="ring-rev" cx="210" cy="210" r="192" stroke="rgba(212,175,55,.35)" stroke-width="1" stroke-dasharray="4 14"/>
+          <g class="ring-slow">
+            <text font-family="Cinzel,serif" font-size="17" letter-spacing="7" fill="#d4af37" opacity=".85">
+              <textPath href="#circPath">MOSLEM FETHALLAH • DESIGN • BRANDING • CREATIVE •</textPath>
+            </text>
+          </g>
+          <circle cx="210" cy="210" r="120" stroke="rgba(212,175,55,.3)" stroke-width="1"/>
+          <circle cx="210" cy="210" r="119" fill="rgba(212,175,55,.03)"/>
+          <g class="orbit-dot"><circle cx="210" cy="18" r="4" fill="#d4af37"/><circle cx="210" cy="18" r="9" stroke="rgba(212,175,55,.4)"/></g>
+        </svg>
+        <div class="absolute inset-0 grid place-items-center">
+          <div class="text-center">
+            <div class="font-latin font-bold text-[#d4af37] text-6xl sm:text-7xl" style="text-shadow:0 0 40px rgba(212,175,55,.5)">MF</div>
+            <div class="w-16 h-px mx-auto my-3 bg-gradient-to-l from-transparent via-[#d4af37] to-transparent"></div>
+            <div class="font-display text-[#b5ad9c] text-lg">استوديو التصميم</div>
+          </div>
+        </div>
+
+        <!-- رموز متحركة -->
+        <div class="float-ico absolute -top-2 right-6 w-14 h-14 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full" style="background:rgba(10,10,8,.85)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        </div>
+        <div class="float-ico f2 absolute top-16 -left-4 sm:-left-8 w-14 h-14 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full" style="background:rgba(10,10,8,.85)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/><path d="M7 17.5C10 14 8 8 12.5 8c3.5 0 3 5.5 4.6 8.9"/></svg>
+        </div>
+        <div class="float-ico f3 absolute bottom-10 -right-2 sm:-right-6 w-14 h-14 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full" style="background:rgba(10,10,8,.85)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        </div>
+        <div class="float-ico f4 absolute -bottom-3 left-14 w-12 h-12 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full" style="background:rgba(10,10,8,.85)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4L12 2z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مؤشر التمرير -->
+  <a href="#about" class="hidden md:flex absolute bottom-7 right-1/2 translate-x-1/2 flex-col items-center gap-2 text-[#8f887a] text-xs">
+    <span class="tracking-[3px]">اكتشف المزيد</span>
+    <span class="scroll-hint w-[1px] h-10 bg-gradient-to-b from-[#d4af37] to-transparent block"></span>
+  </a>
+</section>
+
+<!-- الشريط المتحرك -->
+<div class="marquee py-5 relative z-10" dir="ltr">
+  <div class="marquee-track font-display text-xl text-[#b5ad9c]">
+    <div class="flex items-center shrink-0">
+      <span class="mx-6">هوية بصرية متكاملة</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">تصميم شعارات</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">سوشيال ميديا</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">مطبوعات وإعلانات</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">أغلفة وبانرات</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">إعادة تصميم الهويات</span><span class="text-[#d4af37]">✦</span>
+    </div>
+    <div class="flex items-center shrink-0" aria-hidden="true">
+      <span class="mx-6">هوية بصرية متكاملة</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">تصميم شعارات</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">سوشيال ميديا</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">مطبوعات وإعلانات</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">أغلفة وبانرات</span><span class="text-[#d4af37]">✦</span>
+      <span class="mx-6">إعادة تصميم الهويات</span><span class="text-[#d4af37]">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ من أنا ═══════════ -->
+<section id="about" class="relative py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+    <!-- بطاقة بصرية -->
+    <div class="relative reveal order-2 lg:order-1">
+      <div class="absolute -inset-4 border border-[rgba(212,175,55,.2)] rounded-sm translate-x-5 translate-y-5"></div>
+      <div class="relative overflow-hidden rounded-sm border border-[rgba(212,175,55,.3)]">
+        <img src="https://images.pexels.com/photos/4862950/pexels-photo-4862950.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="نماذج تصاميم بطاقات أعمال فاخرة" class="w-full h-[340px] sm:h-[430px] object-cover" loading="lazy">
+        <div class="absolute inset-0" style="background:linear-gradient(200deg, rgba(212,175,55,.14), transparent 55%)"></div>
+        <div class="absolute bottom-5 right-5 left-5 flex items-center justify-between">
+          <div>
+            <div class="font-display text-2xl text-[#efe8d8]">التصميم لغة…</div>
+            <div class="text-sm text-[#b5ad9c]">وأنا أتقنها بطلاقة</div>
+          </div>
+          <span class="font-latin text-4xl text-[#d4af37]" style="text-shadow:0 0 24px rgba(212,175,55,.5)">MF</span>
+        </div>
+      </div>
+      <div class="absolute -top-5 -right-3 px-5 py-2 border border-[#d4af37] bg-[#0a0908] font-display text-[#d4af37] text-sm">✦ شغف + دقة</div>
+    </div>
+
+    <!-- النص -->
+    <div class="order-1 lg:order-2">
+      <p class="eyebrow mb-5 reveal">من أنا</p>
+      <h2 class="sec-title font-display font-bold mb-7 reveal reveal-d1">
+        تصميمٌ لا يُنسى،<br><em>بصمةٌ تبقى</em>
+      </h2>
+      <p class="text-[#b5ad9c] text-lg leading-loose mb-5 reveal reveal-d2">
+        أنا <span class="text-[#e9cf7a] font-bold">مسلم فتح الله</span>، مصمم جرافيك أؤمن أن التصميم الجيد ليس زينة —
+        بل استثمار يصنع ثقة العميل من أول نظرة. أجمع بين الذوق الفني والفهم التسويقي
+        لأقدّم تصاميم تخدم هدفك التجاري قبل أن ترضي العين.
+      </p>
+      <p class="text-[#8f887a] leading-loose mb-9 reveal reveal-d2">
+        كل مشروع عندي يبدأ بسؤال: <span class="text-[#b5ad9c]">ماذا تريد أن يشعر عميلك حين يرى علامتك؟</span>
+        ومن هناك تُبنى الهوية كاملة — الألوان، الخطوط، التفاصيل — بدقة الحرفي وذوق الفنان.
+      </p>
+
+      <!-- الإحصائيات -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 border border-[rgba(212,175,55,.18)] divide-x divide-x-reverse divide-[rgba(212,175,55,.15)] reveal reveal-d3" style="background:linear-gradient(180deg,rgba(212,175,55,.04),transparent)">
+        <div class="stat-box"><div class="stat-num" data-count="5">0</div><div class="text-sm text-[#8f887a] mt-1">سنوات خبرة</div></div>
+        <div class="stat-box"><div class="stat-num" data-count="320">0</div><div class="text-sm text-[#8f887a] mt-1">مشروع منجز</div></div>
+        <div class="stat-box"><div class="stat-num" data-count="180">0</div><div class="text-sm text-[#8f887a] mt-1">عميل سعيد</div></div>
+        <div class="stat-box"><div class="stat-num" data-count="100">0</div><div class="text-sm text-[#8f887a] mt-1">% التزام بالمواعيد</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ الخدمات ═══════════ -->
+<section id="services" class="relative py-24 lg:py-32" style="background:linear-gradient(180deg,#070706,#0a0908 30%,#0a0908 70%,#070706)">
+  <div class="max-w-6xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="eyebrow justify-center mb-5 reveal" style="display:inline-flex">ماذا أقدّم لك</p>
+      <h2 class="sec-title font-display font-bold reveal reveal-d1">خدمات <em>مصمَّمة</em> لتصنع الفرق</h2>
+      <p class="text-[#8f887a] mt-4 max-w-xl mx-auto reveal reveal-d2">اضغط على أي خدمة لمعرفة تفاصيلها — كل خدمة تُنفَّذ باحترافية كاملة من الفكرة حتى التسليم.</p>
+    </div>
+
+    <div class="border-t border-[rgba(212,175,55,.16)] reveal">
+      <!-- خدمة 1 -->
+      <div class="service-row open">
+        <div class="service-head flex items-center gap-6 px-4 sm:px-8 py-7">
+          <span class="service-num text-3xl sm:text-4xl font-bold w-16 shrink-0">01</span>
+          <div class="flex-1"><h3 class="font-display text-xl sm:text-2xl text-[#efe8d8]">الهوية البصرية المتكاملة</h3></div>
+          <span class="service-plus text-[#d4af37] text-3xl font-light leading-none select-none">+</span>
+        </div>
+        <div class="service-panel">
+          <div class="px-4 sm:px-8 pb-8 sm:pr-28 text-[#b5ad9c] leading-loose max-w-3xl">
+            أبني لعلامتك شخصية كاملة: الشعار، لوحة الألوان، الخطوط، أنماط الرسوم، ودليل استخدام يضمن ثبات هويتك في كل مكان.
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag-chip">شعار أساسي وفرعي</span><span class="tag-chip">لوحة ألوان</span><span class="tag-chip">خطوط الهوية</span><span class="tag-chip">دليل استخدام</span><span class="tag-chip">قرطاسية كاملة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- خدمة 2 -->
+      <div class="service-row">
+        <div class="service-head flex items-center gap-6 px-4 sm:px-8 py-7">
+          <span class="service-num text-3xl sm:text-4xl font-bold w-16 shrink-0">02</span>
+          <div class="flex-1"><h3 class="font-display text-xl sm:text-2xl text-[#efe8d8]">تصميم الشعارات</h3></div>
+          <span class="service-plus text-[#d4af37] text-3xl font-light leading-none select-none">+</span>
+        </div>
+        <div class="service-panel">
+          <div class="px-4 sm:px-8 pb-8 sm:pr-28 text-[#b5ad9c] leading-loose max-w-3xl">
+            شعار فريد يُبنى من فكرة لا من قالب جاهز — بسيط، متوازن، وقابل للاستخدام على كل المنصات والأحجام دون أن يفقد قوته.
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag-chip">دراسة الفكرة</span><span class="tag-chip">3 مقترحات مبدئية</span><span class="tag-chip">تعديلات مفتوحة</span><span class="tag-chip">ملفات بكل الصيغ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- خدمة 3 -->
+      <div class="service-row">
+        <div class="service-head flex items-center gap-6 px-4 sm:px-8 py-7">
+          <span class="service-num text-3xl sm:text-4xl font-bold w-16 shrink-0">03</span>
+          <div class="flex-1"><h3 class="font-display text-xl sm:text-2xl text-[#efe8d8]">تصاميم السوشيال ميديا</h3></div>
+          <span class="service-plus text-[#d4af37] text-3xl font-light leading-none select-none">+</span>
+        </div>
+        <div class="service-panel">
+          <div class="px-4 sm:px-8 pb-8 sm:pr-28 text-[#b5ad9c] leading-loose max-w-3xl">
+            منشورات وقصص وإعلانات بهوية ثابتة ترفع التفاعل وتبني الثقة — باقات شهرية وأسبوعية تناسب إنستغرام وفيسبوك.
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag-chip">بوستات وقصص</span><span class="tag-chip">إعلانات ممولة</span><span class="tag-chip">قوالب قابلة للتعديل</span><span class="tag-chip">روزنامة محتوى بصري</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- خدمة 4 -->
+      <div class="service-row">
+        <div class="service-head flex items-center gap-6 px-4 sm:px-8 py-7">
+          <span class="service-num text-3xl sm:text-4xl font-bold w-16 shrink-0">04</span>
+          <div class="flex-1"><h3 class="font-display text-xl sm:text-2xl text-[#efe8d8]">المطبوعات والإعلانات</h3></div>
+          <span class="service-plus text-[#d4af37] text-3xl font-light leading-none select-none">+</span>
+        </div>
+        <div class="service-panel">
+          <div class="px-4 sm:px-8 pb-8 sm:pr-28 text-[#b5ad9c] leading-loose max-w-3xl">
+            بروشورات، كروت أعمال، رول أب، لوحات محلات، وقوائم أسعار — مجهزة بمواصفات الطباعة الاحترافية حتى تصل النتيجة كما صُممت بالضبط.
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag-chip">بروشور وفلاير</span><span class="tag-chip">كروت أعمال</span><span class="tag-chip">رول أب ولوحات</span><span class="tag-chip">تجهيز للطباعة CMYK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- خدمة 5 -->
+      <div class="service-row">
+        <div class="service-head flex items-center gap-6 px-4 sm:px-8 py-7">
+          <span class="service-num text-3xl sm:text-4xl font-bold w-16 shrink-0">05</span>
+          <div class="flex-1"><h3 class="font-display text-xl sm:text-2xl text-[#efe8d8]">الأغلفة والبانرات</h3></div>
+          <span class="service-plus text-[#d4af37] text-3xl font-light leading-none select-none">+</span>
+        </div>
+        <div class="service-panel">
+          <div class="px-4 sm:px-8 pb-8 sm:pr-28 text-[#b5ad9c] leading-loose max-w-3xl">
+            أغلفة فيسبوك، بانرات يوتيوب، صور صفحات احترافية، وخلفيات قنوات — واجهة رقمية تعكس احترافية مشروعك من أول زيارة.
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag-chip">أغلفة فيسبوك</span><span class="tag-chip">بانرات يوتيوب</span><span class="tag-chip">صور بروفايل</span><span class="tag-chip">ثيمب نايل</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- خدمة 6 -->
+      <div class="service-row">
+        <div class="service-head flex items-center gap-6 px-4 sm:px-8 py-7">
+          <span class="service-num text-3xl sm:text-4xl font-bold w-16 shrink-0">06</span>
+          <div class="flex-1"><h3 class="font-display text-xl sm:text-2xl text-[#efe8d8]">إعادة تصميم الهويات</h3></div>
+          <span class="service-plus text-[#d4af37] text-3xl font-light leading-none select-none">+</span>
+        </div>
+        <div class="service-panel">
+          <div class="px-4 sm:px-8 pb-8 sm:pr-28 text-[#b5ad9c] leading-loose max-w-3xl">
+            هويتك القديمة لم تعد تعبّر عنك؟ أجدّد شكلها بلمسة عصرية تحافظ على روح علامتك وتاريخها مع عملائك.
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag-chip">تحديث الشعار</span><span class="tag-chip">تطوير الألوان</span><span class="tag-chip">توحيد التطبيقات</span><span class="tag-chip">نقلة احترافية كاملة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ معرض الأعمال ═══════════ -->
+<section id="works" class="relative py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div>
+        <p class="eyebrow mb-5 reveal">معرض الأعمال</p>
+        <h2 class="sec-title font-display font-bold reveal reveal-d1">أعمال تتحدث <em>عن نفسها</em></h2>
+      </div>
+      <div class="flex flex-wrap gap-3 reveal reveal-d2">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="identity">هوية بصرية</button>
+        <button class="filter-btn" data-filter="logo">شعارات</button>
+        <button class="filter-btn" data-filter="social">سوشيال ميديا</button>
+        <button class="filter-btn" data-filter="print">مطبوعات</button>
+      </div>
+    </div>
+
+    <div id="worksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <figure class="work-card reveal" data-cat="identity">
+        <img src="https://images.pexels.com/photos/8489947/pexels-photo-8489947.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="هوية بصرية لمقهى فاخر" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">هوية بصرية</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">هوية مقهى فاخر — بطاقات وقرطاسية</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal reveal-d1" data-cat="logo">
+        <img src="https://images.pexels.com/photos/4862950/pexels-photo-4862950.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="تصميم شعار علامة أزياء" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">شعارات</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">شعار علامة أزياء راقية</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal reveal-d2" data-cat="social">
+        <img src="https://images.pexels.com/photos/6660/typography-poster-posters-quote.jpg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="تصاميم سوشيال ميديا تايبوغرافي" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">سوشيال ميديا</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">حملة منشورات تايبوغرافية</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal" data-cat="identity">
+        <img src="https://images.pexels.com/photos/8489951/pexels-photo-8489951.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="هوية بصرية لشركة استشارات" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">هوية بصرية</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">هوية شركة استشارات — تطبيقات كاملة</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal reveal-d1" data-cat="print">
+        <img src="https://images.pexels.com/photos/8489959/pexels-photo-8489959.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="مطبوعات بطاقات فاخرة" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">مطبوعات</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">بطاقات أعمال بتشطيب فاخر</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal reveal-d2" data-cat="logo">
+        <img src="https://images.pexels.com/photos/4862927/pexels-photo-4862927.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="شعار علامة تجارية سوداء" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">شعارات</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">شعار علامة عطور بأسلوب أسود وذهبي</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal" data-cat="print">
+        <img src="https://images.pexels.com/photos/6149/typography-poster-lifestyle-life-6149.jpg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="بوسترات مطبوعة" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">مطبوعات</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">سلسلة بوسترات فنية مؤطّرة</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal reveal-d1" data-cat="social">
+        <img src="https://images.pexels.com/photos/205321/pexels-photo-205321.png?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="هوية محتوى رقمي" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">سوشيال ميديا</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">هوية محتوى لمتجر إلكتروني</h3>
+        </div></figcaption>
+      </figure>
+
+      <figure class="work-card reveal reveal-d2" data-cat="identity">
+        <img src="https://images.pexels.com/photos/9878733/pexels-photo-9878733.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="هوية بصرية متكاملة" class="w-full h-64 object-cover" loading="lazy">
+        <span class="work-corner"></span>
+        <figcaption class="work-veil"><div class="w-in">
+          <span class="text-[11px] tracking-[3px] text-[#d4af37] font-bold">هوية بصرية</span>
+          <h3 class="font-display text-xl text-[#efe8d8] mt-1">هوية مطعم شرقي — تغليف وقرطاسية</h3>
+        </div></figcaption>
+      </figure>
+    </div>
+
+    <div class="text-center mt-14 reveal">
+      <a href="https://www.instagram.com/moslemfethallah8?cnvx=NXVhenhuaGNlc3Ns" target="_blank" rel="noopener" class="btn-line">
+        شاهد المزيد على انستغرام
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ طريقة العمل ═══════════ -->
+<section id="process" class="relative py-24 lg:py-32" style="background:linear-gradient(180deg,#070706,#0a0908 30%,#0a0908 70%,#070706)">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-20">
+      <p class="eyebrow justify-center mb-5 reveal" style="display:inline-flex">طريقة العمل</p>
+      <h2 class="sec-title font-display font-bold reveal reveal-d1">من الفكرة إلى <em>الإبهار</em> — أربع خطوات</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 step-line">
+      <div class="step-card text-center relative reveal">
+        <div class="w-[68px] h-[68px] mx-auto mb-6 grid place-items-center border border-[rgba(212,175,55,.4)] rounded-full relative z-10" style="background:#0a0908">
+          <span class="font-latin text-[#d4af37] font-bold text-xl">01</span>
+        </div>
+        <h3 class="font-display text-xl text-[#efe8d8] mb-3">الاستماع والفهم</h3>
+        <p class="text-[#8f887a] leading-loose text-sm max-w-[250px] mx-auto">جلسة تعارف نفهم فيها مشروعك وجمهورك ومنافسيك — فالتصميم الصحيح يبدأ من السؤال الصحيح.</p>
+      </div>
+      <div class="step-card text-center relative reveal reveal-d1">
+        <div class="w-[68px] h-[68px] mx-auto mb-6 grid place-items-center border border-[rgba(212,175,55,.4)] rounded-full relative z-10" style="background:#0a0908">
+          <span class="font-latin text-[#d4af37] font-bold text-xl">02</span>
+        </div>
+        <h3 class="font-display text-xl text-[#efe8d8] mb-3">الفكرة والتخطيط</h3>
+        <p class="text-[#8f887a] leading-loose text-sm max-w-[250px] mx-auto">بحث بصري، لوحات إلهام، واتجاهات تصميمية مدروسة نختار منها الأنسب لرسالة علامتك.</p>
+      </div>
+      <div class="step-card text-center relative reveal reveal-d2">
+        <div class="w-[68px] h-[68px] mx-auto mb-6 grid place-items-center border border-[rgba(212,175,55,.4)] rounded-full relative z-10" style="background:#0a0908">
+          <span class="font-latin text-[#d4af37] font-bold text-xl">03</span>
+        </div>
+        <h3 class="font-display text-xl text-[#efe8d8] mb-3">التصميم والتنفيذ</h3>
+        <p class="text-[#8f887a] leading-loose text-sm max-w-[250px] mx-auto">تحويل الفكرة إلى تصميم دقيق التفاصيل، مع مراجعات دورية معك في كل مرحلة.</p>
+      </div>
+      <div class="step-card text-center relative reveal reveal-d3">
+        <div class="w-[68px] h-[68px] mx-auto mb-6 grid place-items-center border border-[rgba(212,175,55,.4)] rounded-full relative z-10" style="background:#0a0908">
+          <span class="font-latin text-[#d4af37] font-bold text-xl">04</span>
+        </div>
+        <h3 class="font-display text-xl text-[#efe8d8] mb-3">التسليم والدعم</h3>
+        <p class="text-[#8f887a] leading-loose text-sm max-w-[250px] mx-auto">ملفات بكل الصيغ الجاهزة للطباعة والنشر، ودعم مستمر بعد التسليم لضمان أفضل استخدام.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ آراء العملاء ═══════════ -->
+<section id="testimonials" class="relative py-24 lg:py-32 overflow-hidden">
+  <div class="glow-dot w-[380px] h-[380px] right-[10%] top-[15%]" style="background:rgba(212,175,55,.07)"></div>
+  <div class="max-w-3xl mx-auto px-5 text-center relative">
+    <p class="eyebrow justify-center mb-5 reveal" style="display:inline-flex">آراء العملاء</p>
+    <h2 class="sec-title font-display font-bold mb-14 reveal reveal-d1">ثقةٌ <em>أعتزّ</em> بها</h2>
+
+    <div id="tSlides" class="relative min-h-[280px] sm:min-h-[240px]">
+      <div class="t-slide active">
+        <div class="t-quote-mark">”</div>
+        <p class="text-xl sm:text-2xl leading-loose text-[#efe8d8] font-light -mt-6">تعاملٌ راقٍ وذوقٌ عالٍ في التصميم — الشعار فاق توقعاتي وسلّمه لي قبل الموعد المتفق عليه. أنصح به كل صاحب مشروع.</p>
+        <div class="text-[#d4af37] tracking-[6px] mt-6">✦✦✦✦✦</div>
+        <div class="mt-4 font-bold text-[#e9cf7a]">أبو يحيى</div>
+        <div class="text-sm text-[#8f887a]">صاحب متجر إلكتروني</div>
+      </div>
+      <div class="t-slide">
+        <div class="t-quote-mark">”</div>
+        <p class="text-xl sm:text-2xl leading-loose text-[#efe8d8] font-light -mt-6">أفضل مصمم تعاملت معه؛ فهم الفكرة من أول جلسة، والهوية البصرية الكاملة طلعت مبهرة وأعطت مشروعي شكلاً عالمياً.</p>
+        <div class="text-[#d4af37] tracking-[6px] mt-6">✦✦✦✦✦</div>
+        <div class="mt-4 font-bold text-[#e9cf7a]">سارة م.</div>
+        <div class="text-sm text-[#8f887a]">مشروع تجميل وعناية</div>
+      </div>
+      <div class="t-slide">
+        <div class="t-quote-mark">”</div>
+        <p class="text-xl sm:text-2xl leading-loose text-[#efe8d8] font-light -mt-6">احترافية في التعامل وسرعة في التنفيذ. تصاميم السوشيال ميديا رفعت تفاعل صفحاتنا بشكل ملحوظ خلال شهر واحد.</p>
+        <div class="text-[#d4af37] tracking-[6px] mt-6">✦✦✦✦✦</div>
+        <div class="mt-4 font-bold text-[#e9cf7a]">يوسف ب.</div>
+        <div class="text-sm text-[#8f887a]">وكالة عقارية</div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center gap-3 mt-10">
+      <button id="tPrev" class="w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full text-[#d4af37] hover:bg-[rgba(212,175,55,.1)] transition" aria-label="السابق">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <div id="tDots" class="flex gap-3 mx-2"></div>
+      <button id="tNext" class="w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full text-[#d4af37] hover:bg-[rgba(212,175,55,.1)] transition" aria-label="التالي">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ دعوة للتواصل ═══════════ -->
+<section id="contact" class="relative py-24 lg:py-32">
+  <div class="max-w-4xl mx-auto px-5">
+    <div class="cta-frame rounded-sm px-6 py-16 sm:px-14 text-center reveal">
+      <span class="diamond text-xl">✦</span>
+      <h2 class="font-display font-bold text-[#efe8d8] mt-4 mb-5" style="font-size:clamp(30px,5vw,52px); line-height:1.5">
+        عندك فكرة؟<br>خلّيني أحوّلها إلى <span class="text-[#d4af37]" style="text-shadow:0 0 36px rgba(212,175,55,.45)">تصميم يُبهرك</span>
+      </h2>
+      <p class="text-[#8f887a] max-w-lg mx-auto mb-10 leading-loose">
+        راسلني الآن عبر واتساب واحصل على استشارة مجانية لمشروعك — الرد سريع، والنقاش الأول بلا أي التزام.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 mb-10">
+        <a href="https://wa.me/213655858390" target="_blank" rel="noopener" class="wa-link btn-gold">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg>
+          واتساب مباشر
+        </a>
+        <a href="https://www.instagram.com/moslemfethallah8?cnvx=NXVhenhuaGNlc3Ns" target="_blank" rel="noopener" class="social-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          انستغرام
+        </a>
+        <a href="https://www.facebook.com/share/1CjcrcYDWW/" target="_blank" rel="noopener" class="social-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5h2.5V5.4H14a4.3 4.3 0 0 0-4.3 4.3v1.8H7.3v3.1h2.4v6h3.2v-6h2.4l.5-3.1h-2.9V9.7c0-.7.5-1.2 1.1-1.2Z"/></svg>
+          فيسبوك
+        </a>
+      </div>
+
+      <!-- نسخ الرقم -->
+      <div class="inline-flex flex-col sm:flex-row items-center gap-4 border border-[rgba(212,175,55,.2)] px-6 py-4" style="background:rgba(4,4,3,.6)">
+        <div class="text-right">
+          <div class="text-xs text-[#8f887a] mb-1">واتساب / اتصال مباشر</div>
+          <div class="font-latin tracking-[3px] text-[#e9cf7a] text-lg" dir="ltr">0655 85 83 90</div>
+        </div>
+        <button id="copyPhone" class="copy-btn flex items-center gap-2 border border-[rgba(212,175,55,.4)] text-[#d4af37] text-sm font-bold px-5 py-2.5 rounded-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          نسخ الرقم
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════════ التذييل ═══════════ -->
+<footer class="relative border-t border-[rgba(212,175,55,.15)] pt-16 pb-8" style="background:linear-gradient(180deg,#070706,#040403)">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-3 gap-12 mb-14">
+    <div>
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.4)] rotate-45"><span class="font-latin text-[#d4af37] font-bold text-sm -rotate-45">MF</span></span>
+        <div>
+          <div class="font-display text-lg text-[#efe8d8]">مسلم فتح الله</div>
+          <div class="font-latin text-[9px] tracking-[4px] text-[#9a7b2d]">DESIGN STUDIO</div>
+        </div>
+      </div>
+      <p class="text-[#8f887a] leading-loose text-sm max-w-xs">استوديو تصميم يحوّل الأفكار إلى هويات بصرية فاخرة — لأن علامتك تستحق أن تُرى كما تستحق.</p>
+    </div>
+    <div>
+      <h4 class="font-display text-lg text-[#d4af37] mb-5">روابط سريعة</h4>
+      <ul class="space-y-3 text-[#8f887a] text-sm">
+        <li><a href="#home" class="hover:text-[#e9cf7a] transition">الرئيسية</a></li>
+        <li><a href="#about" class="hover:text-[#e9cf7a] transition">من أنا</a></li>
+        <li><a href="#services" class="hover:text-[#e9cf7a] transition">الخدمات</a></li>
+        <li><a href="#works" class="hover:text-[#e9cf7a] transition">معرض الأعمال</a></li>
+        <li><a href="#contact" class="hover:text-[#e9cf7a] transition">تواصل معي</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display text-lg text-[#d4af37] mb-5">تابعني</h4>
+      <div class="flex gap-3 mb-6">
+        <a href="https://www.instagram.com/moslemfethallah8?cnvx=NXVhenhuaGNlc3Ns" target="_blank" rel="noopener" aria-label="انستغرام" class="w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full text-[#d4af37] hover:bg-[rgba(212,175,55,.12)] hover:-translate-y-1 transition-all"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/share/1CjcrcYDWW/" target="_blank" rel="noopener" aria-label="فيسبوك" class="w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full text-[#d4af37] hover:bg-[rgba(212,175,55,.12)] hover:-translate-y-1 transition-all"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5h2.5V5.4H14a4.3 4.3 0 0 0-4.3 4.3v1.8H7.3v3.1h2.4v6h3.2v-6h2.4l.5-3.1h-2.9V9.7c0-.7.5-1.2 1.1-1.2Z"/></svg></a>
+        <a href="https://wa.me/213655858390" target="_blank" rel="noopener" aria-label="واتساب" class="w-11 h-11 grid place-items-center border border-[rgba(212,175,55,.35)] rounded-full text-[#d4af37] hover:bg-[rgba(212,175,55,.12)] hover:-translate-y-1 transition-all"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.6 14.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2 2.8 1.2 2.8.8 3.3.8.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg></a>
+      </div>
+      <p class="text-[#8f887a] text-sm">متاح يومياً — الرد خلال ساعات قليلة</p>
+      <p class="font-latin tracking-[2px] text-[#9a7b2d] text-sm mt-1" dir="ltr">0655 85 83 90</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-7 border-t border-[rgba(212,175,55,.1)] flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[#6b6455]">
+    <span>© <span id="year">2025</span> Moslem Fethallah — جميع الحقوق محفوظة</span>
+    <span class="flex items-center gap-2">صُنع بشغف <span class="diamond">✦</span> وإتقان</span>
+  </div>
+</footer>
+
+<!-- زر واتساب عائم -->
+<a href="https://wa.me/213655858390" target="_blank" rel="noopener" id="waFloat" aria-label="تواصل عبر واتساب">
+  <span class="wa-pulse"></span>
+  <span class="wa-core">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="#06240f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg>
+  </span>
+</a>
+
+<!-- التوست -->
+<div id="toast">تم نسخ الرقم بنجاح ✓</div>
+
+<script>
+(function(){
+"use strict";
+const $  = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+
+/* ── شاشة التحميل ── */
+window.addEventListener('load', ()=>{ setTimeout(()=>$('#preloader').classList.add('done'), 900); });
+setTimeout(()=>$('#preloader').classList.add('done'), 3500); // احتياط
+
+/* ── حبيبات ذهبية ── */
+const cv = $('#dust'), ctx = cv.getContext('2d');
+let W,H,parts=[];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCanvas(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+sizeCanvas(); addEventListener('resize', sizeCanvas);
+function makeParts(){
+  const n = Math.min(85, Math.floor(W/16));
+  parts = Array.from({length:n},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    r:Math.random()*1.7+.4,
+    vy:-(Math.random()*.35+.08),
+    vx:(Math.random()-.5)*.18,
+    tw:Math.random()*Math.PI*2,
+    ts:Math.random()*.02+.006
+  }));
+}
+makeParts();
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of parts){
+    p.y+=p.vy; p.x+=p.vx; p.tw+=p.ts;
+    if(p.y<-8){ p.y=H+8; p.x=Math.random()*W; }
+    if(p.x<-8) p.x=W+8; if(p.x>W+8) p.x=-8;
+    const a=.25+Math.abs(Math.sin(p.tw))*.5;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,7);
+    ctx.fillStyle=`rgba(212,175,55,${a*.55})`;
+    ctx.shadowColor='rgba(212,175,55,.8)';
+    ctx.shadowBlur=6;
+    ctx.fill();
+    ctx.shadowBlur=0;
+  }
+  if(!reduced) requestAnimationFrame(draw);
+}
+draw();
+
+/* ── توهج المؤشر ── */
+const glow = $('#cursorGlow');
+let gx=innerWidth/2, gy=innerHeight/2, tx=gx, ty=gy;
+addEventListener('mousemove', e=>{ tx=e.clientX; ty=e.clientY; });
+(function loopGlow(){
+  gx+=(tx-gx)*.08; gy+=(ty-gy)*.08;
+  glow.style.transform=`translate(${gx-260}px,${gy-260}px)`;
+  requestAnimationFrame(loopGlow);
+})();
+
+/* ── شريط التقدم + حالة التنقل ── */
+const nav=$('#nav'), prog=$('#progress');
+addEventListener('scroll', ()=>{
+  const st=scrollY, dh=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(dh>0? (st/dh*100):0)+'%';
+  nav.classList.toggle('scrolled', st>40);
+  // تفعيل الرابط الحالي
+  let cur='home';
+  $$('main section[id]').forEach(sec=>{ if(st >= sec.offsetTop-140) cur=sec.id; });
+  $$('.nav-link').forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* ── قائمة الجوال ── */
+const menu=$('#mobileMenu'), menuBtn=$('#menuBtn');
+function toggleMenu(force){
+  const open = force!==undefined? force : !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  $('#icoOpen').classList.toggle('hidden', open);
+  $('#icoClose').classList.toggle('hidden', !open);
+  document.body.style.overflow = open? 'hidden':'';
+}
+menuBtn.addEventListener('click', ()=>toggleMenu());
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click', ()=>toggleMenu(false)));
+
+/* ── الكشف عند التمرير ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}),{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ── العدّادات ── */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const el=e.target, end=+el.dataset.count, dur=1800, t0=performance.now();
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1), ease=1-Math.pow(1-p,3);
+    el.textContent = '+'+Math.round(end*ease);
+    if(p<1) requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}),{threshold:.5});
+$$('.stat-num').forEach(el=>cio.observe(el));
+
+/* ── أكورديون الخدمات ── */
+$$('.service-head').forEach(h=>h.addEventListener('click', ()=>{
+  const row=h.parentElement, wasOpen=row.classList.contains('open');
+  $$('.service-row').forEach(r=>r.classList.remove('open'));
+  if(!wasOpen) row.classList.add('open');
+}));
+
+/* ── فلترة الأعمال ── */
+$$('.filter-btn').forEach(btn=>btn.addEventListener('click', ()=>{
+  $$('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f=btn.dataset.filter;
+  $$('#worksGrid .work-card').forEach((card,i)=>{
+    const show = f==='all' || card.dataset.cat===f;
+    card.classList.toggle('hide', !show);
+    if(show){
+      card.style.animation='none'; void card.offsetWidth;
+      card.style.animation=`cardIn .5s cubic-bezier(.2,.7,.2,1) ${i*.05}s both`;
+    }
+  });
+}));
+
+/* ── سلايدر الآراء ── */
+const slides=$$('.t-slide'), dotsWrap=$('#tDots');
+let ti=0, timer;
+slides.forEach((_,i)=>{
+  const d=document.createElement('span');
+  d.className='t-dot'+(i===0?' active':'');
+  d.addEventListener('click', ()=>goTo(i));
+  dotsWrap.appendChild(d);
+});
+const dots=$$('.t-dot');
+function goTo(i){
+  ti=(i+slides.length)%slides.length;
+  slides.forEach((s,j)=>s.classList.toggle('active', j===ti));
+  dots.forEach((d,j)=>d.classList.toggle('active', j===ti));
+  restart();
+}
+function restart(){ clearInterval(timer); timer=setInterval(()=>goTo(ti+1), 5500); }
+$('#tNext').addEventListener('click', ()=>goTo(ti+1));
+$('#tPrev').addEventListener('click', ()=>goTo(ti-1));
+restart();
+
+/* ── نسخ رقم الهاتف ── */
+$('#copyPhone').addEventListener('click', async ()=>{
+  try{ await navigator.clipboard.writeText('0655858390'); }
+  catch(_){ const t=document.createElement('textarea'); t.value='0655858390'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const toast=$('#toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2400);
+});
+
+/* ── رسالة جاهزة لروابط الواتساب ── */
+const waMsg='مرحباً مسلم 👋، شاهدت موقعك وأرغب بالاستفسار عن خدمة تصميم.';
+$$('.wa-link, #waFloat').forEach(a=>{
+  a.href='https://wa.me/213655858390?text='+encodeURIComponent(waMsg);
+});
+
+/* ── السنة الحالية ── */
+$('#year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
